@@ -34,16 +34,6 @@ export async function refineVideo(input: RefineVideoInput): Promise<RefineVideoO
   return refineVideoFlow(input);
 }
 
-const refineVideoPrompt = ai.definePrompt({
-  name: 'refineVideoPrompt',
-  input: {schema: RefineVideoInputSchema},
-  output: {schema: RefineVideoOutputSchema},
-  prompt: `You are an AI video refinement expert. A user has provided a video and instructions on how to refine it. Refine the video based on the user's input. Do not create a new video, make modifications and improvements to the existing one.
-
-Original Video: {{media url=videoDataUri}}
-Refinement Instructions: {{{userInput}}}`,
-});
-
 const refineVideoFlow = ai.defineFlow(
   {
     name: 'refineVideoFlow',
@@ -51,7 +41,7 @@ const refineVideoFlow = ai.defineFlow(
     outputSchema: RefineVideoOutputSchema,
   },
   async input => {
-    let {operation} = await ai.generate({
+    let { operation } = await ai.generate({
       model: 'googleai/veo-3.0-generate-preview',
       prompt: [
         {text: input.userInput},
