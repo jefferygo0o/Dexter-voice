@@ -56,8 +56,8 @@ const refineVideoFlow = ai.defineFlow(
     // Wait until the operation completes. Note that this may take some time, maybe even up to a minute. Design the UI accordingly.
     while (!operation.done) {
       operation = await ai.checkOperation(operation);
-      // Sleep for 20 seconds before checking again.
-      await new Promise(resolve => setTimeout(resolve, 20000));
+      // Sleep for 30 seconds before checking again.
+      await new Promise(resolve => setTimeout(resolve, 30000));
     }
 
     if (operation.error) {
